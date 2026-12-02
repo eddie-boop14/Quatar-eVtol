@@ -1923,7 +1923,7 @@
    "country": "Qatar",
    "city": "Doha",
    "status": "operational",
-   "last_verified": "2026-10-01",
+   "last_verified": "2026-12-02",
    "name": "Qatar Civil Aviation Authority (QCAA)",
    "meta_description": "The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.",
    "latitude": 25.2854,
@@ -1956,6 +1956,27 @@
      "url": "https://thepeninsulaqatar.com/article/19/07/2026/qatar-issues-law-regarding",
      "type": "press",
      "accessed": "2026-08-22"
+    },
+    {
+     "id": "qcaa-qcar085-amd2",
+     "name": "QCAA — Amendment 2 to QCAR 085/2021 (Rules of the Air): manned aircraft with vertical take-off and landing capability",
+     "url": "https://www.caa.gov.qa/sites/default/files/2025-10/Amendment%202%20to%20QCAR_085%20of%202021.pdf",
+     "type": "government",
+     "accessed": "2026-12-02"
+    },
+    {
+     "id": "qcaa-qcar001-amd9",
+     "name": "QCAA — Amendment 9 to QCAR 001/2016",
+     "url": "https://caa.gov.qa/sites/default/files/2025-10/Amendment%209%20to%20QCAR%20001%20of%202016_1.pdf",
+     "type": "government",
+     "accessed": "2026-12-02"
+    },
+    {
+     "id": "qcaa-part-iam-d-2025-09-09",
+     "name": "QCAA — Compliance and Verification Checklist on Part-IAM Subpart D, Manned VTOL-capable aircraft (MVCA), Iss 1 Rev 0 (9 Sep 2025)",
+     "url": "https://www.caa.gov.qa/en/node/12497",
+     "type": "government",
+     "accessed": "2026-12-02"
     }
    ],
    "i18n": {

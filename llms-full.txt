@@ -2,7 +2,8 @@
 
 > Independent primary-source reference for eVTOL (electric vertical take-off and landing) infrastructure in Qatar: operators, aircraft, vertiports, routes, regulators. Every claim traces to a named primary source (operator press releases, regulator filings, government statements). No aggregation, no invented launch dates.
 
-Generated: 2026-10-01T00:00:00.000Z. Each entity lists status, location, last-verified date and primary sources.
+Generated: 2026-12-02T00:00:00.000Z. Each entity lists status, location, last-verified date and primary sources.
+
 
 
 
@@ -66,7 +67,7 @@ Primary sources:
 Page: https://qatarevtol.com/routes/doha-port-to-katara.html
 
 ## Qatar Civil Aviation Authority (QCAA)
-Type: regulator | Status: operational | City: Doha | Country: Qatar | Last verified: 2026-10-01
+Type: regulator | Status: operational | City: Doha | Country: Qatar | Last verified: 2026-12-02
 Coordinates: 25.2854, 51.531
 Summary: The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.
 Facts: Type: Civil aviation authority · Role: Airworthiness + operational authorization (Qatar) · Jurisdiction: Qatar · Headquarters: Doha, Qatar · Status: Operational
@@ -75,6 +76,9 @@ Primary sources:
 - Qatar Ministry of Transport — Minister Witnesses Trial of First eVTOL Flight in Qatar (government), accessed 2026-05-20: https://www.mot.gov.qa/en/news/minister-witnesses-trial-first-flight-unmanned-evtol-qatar
 - Gulf Times — Qatar regulates drone operations under new law (Law No. 10 of 2026, 20 Jul 2026) (press), accessed 2026-08-22: https://www.gulf-times.com/article/729569/qatar/qatar-regulates-drone-operations-under-new-law
 - The Peninsula — Qatar issues law regarding unmanned aerial vehicles (Official Gazette issue 12 of 2026, 19 Jul 2026) (press), accessed 2026-08-22: https://thepeninsulaqatar.com/article/19/07/2026/qatar-issues-law-regarding
+- QCAA — Amendment 2 to QCAR 085/2021 (Rules of the Air): manned aircraft with vertical take-off and landing capability (government), accessed 2026-12-02: https://www.caa.gov.qa/sites/default/files/2025-10/Amendment%202%20to%20QCAR_085%20of%202021.pdf
+- QCAA — Amendment 9 to QCAR 001/2016 (government), accessed 2026-12-02: https://caa.gov.qa/sites/default/files/2025-10/Amendment%209%20to%20QCAR%20001%20of%202016_1.pdf
+- QCAA — Compliance and Verification Checklist on Part-IAM Subpart D, Manned VTOL-capable aircraft (MVCA), Iss 1 Rev 0 (9 Sep 2025) (government), accessed 2026-12-02: https://www.caa.gov.qa/en/node/12497
 Page: https://qatarevtol.com/regulators/qcaa-qatar.html
 
 ## Qatar Ministry of Transport (MoT)
