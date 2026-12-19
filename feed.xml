@@ -5,8 +5,17 @@
 <link href="https://qatarevtol.com/feed.xml" rel="self"/>
 <link href="https://qatarevtol.com/"/>
 <id>https://qatarevtol.com/</id>
-<updated>2026-10-01T00:00:00Z</updated>
+<updated>2026-12-02T00:00:00Z</updated>
 <rights>CC BY 4.0</rights>
+<entry>
+<title>Qatar Civil Aviation Authority (QCAA)</title>
+<link href="https://qatarevtol.com/regulators/qcaa-qatar.html"/>
+<id>https://qatarevtol.com/regulators/qcaa-qatar.html</id>
+<updated>2026-12-02T00:00:00Z</updated>
+<category term="regulator"/>
+<category term="operational"/>
+<summary>The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.</summary>
+</entry>
 <entry>
 <title>Did Not Make The Cut: 13 Entities We Cut</title>
 <link href="https://qatarevtol.com/explainers/did-not-make-the-cut.html"/>
@@ -105,14 +114,5 @@
 <category term="aircraft"/>
 <category term="announced"/>
 <summary>No specific certified eVTOL aircraft has been named for Qatar commercial operations beyond the EH216-S trials. Status, MoT framework and sources verified.</summary>
-</entry>
-<entry>
-<title>Qatar Civil Aviation Authority (QCAA)</title>
-<link href="https://qatarevtol.com/regulators/qcaa-qatar.html"/>
-<id>https://qatarevtol.com/regulators/qcaa-qatar.html</id>
-<updated>2026-10-01T00:00:00Z</updated>
-<category term="regulator"/>
-<category term="operational"/>
-<summary>The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.</summary>
 </entry>
 </feed>

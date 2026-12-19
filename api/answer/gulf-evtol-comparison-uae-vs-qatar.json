@@ -12,6 +12,7 @@
   "city": null,
   "status": "trial_only",
   "last_verified": "2026-10-01",
+  "published": "2026-05-01",
   "name": "Gulf eVTOL — UAE vs Qatar compared",
   "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025).",
   "latitude": 25.0746,
@@ -72,6 +73,13 @@
     "url": "https://www.mot.gov.qa/en/news/minister-witnesses-trial-first-flight-unmanned-evtol-qatar",
     "type": "government",
     "accessed": "2026-11-12"
+   },
+   {
+    "id": "national-2026-11-20",
+    "name": "The National — Dubai targets first half of 2027 for commercial air taxi launch (RTA director Khaled Al Awadhi, 20 Nov 2026)",
+    "url": "https://www.thenationalnews.com/news/uae/2026/11/20/dubai-targets-first-half-of-2027-for-commercial-air-taxi-launch/",
+    "type": "press",
+    "accessed": "2026-12-02"
    }
   ],
   "i18n": {
