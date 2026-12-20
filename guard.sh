@@ -457,6 +457,37 @@ for e in json.load(open("entities.json", encoding="utf-8"))["entities"]:
 sys.exit(1 if bad else 0)
 PY
 
+# 34 ── The motion layer is one shared file, wired once per page, never hiding
+#       content. js/evtol-motion.js must exist; every page with the JS reveal
+#       gate carries exactly one deferred tag for it; no page uses its loader
+#       (blocks first paint) or heading drops (hide text without JS).
+[ -s js/evtol-motion.js ] || say "js/evtol-motion.js missing — run build_motion.py"
+mbad=0
+for f in $(find . -name '*.html' -not -path './.git/*'); do
+  grep -q '\.reveal\.in{' "$f" || continue
+  n=$(grep -o 'src="/js/evtol-motion.js"' "$f" | wc -l)
+  [ "$n" -eq 1 ] || { mbad=$((mbad+1)); [ "$mbad" -le 5 ] && echo "  MOTION $f: $n motion tags"; }
+  grep -q 'evtol-motion.js"[^>]*\bdefer\b' "$f" || { mbad=$((mbad+1)); echo "  MOTION $f: tag not deferred"; }
+  grep -qE 'evtol-motion.js"[^>]*data-(loader|hud)\b|data-evtol-drop' "$f" && { mbad=$((mbad+1)); echo "  MOTION $f: loader/HUD/drop enabled"; }
+done
+[ "$mbad" -eq 0 ] || say "$mbad motion-layer problem(s) — run build_motion.py"
+
+# 35 ── Structured data tells the same story as the footer and the dataset.
+#       Every entity page carries an Article node whose datePublished and
+#       dateModified are the entity's published / last_verified. A page whose
+#       prose says "verified 20 December" while its JSON-LD says October is
+#       the kind of drift search engines punish silently.
+if command -v python3 >/dev/null 2>&1 && [ -f build_jsonld.py ]; then
+  python3 build_jsonld.py check || say "Article JSON-LD drift (see JSONLD FAIL lines above) — run build_jsonld.py"
+fi
+
+# 36 ── No stock imagery. Unsplash "category illustrations" (the same jet on
+#       eight cards, skyscrapers for a drone maker) were the loudest tell that
+#       nobody chose these pictures. Pages are typographic until a real,
+#       rights-cleared photograph of the actual subject exists.
+stock=$(grep -l 'images\.unsplash\.com' $(find . -name '*.html' -not -path './.git/*') 2>/dev/null | wc -l)
+[ "$stock" -eq 0 ] || say "$stock page(s) still load stock imagery from Unsplash"
+
 if [ "$fail" -ne 0 ]; then
   echo ""
   echo "Build blocked. Each check above names the regression it prevents."

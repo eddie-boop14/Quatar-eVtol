@@ -59,7 +59,7 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 .hub-grid{max-width:1280px;margin:0 auto;padding:clamp(2rem,4vw,3.5rem) var(--space) clamp(3rem,6vw,5rem);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:.9rem}
 .hub-card{display:flex;flex-direction:column;background:var(--bone);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s var(--ease);min-width:0;color:var(--ink);position:relative;will-change:transform;border-bottom:1px solid var(--rule)}
 .hub-card:hover{transform:translateY(-4px);border-color:var(--signal);box-shadow:0 12px 28px rgba(10,22,40,.12);border-bottom:1px solid var(--signal)}
-.hub-card-thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg, #fefbf3 0%, #d8d0bc 50%, #6b7280 100%);overflow:hidden}
+.hub-card-thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg, #fefbf3 0%, #d8d0bc 50%, #6b7280 100%);overflow:hidden}@media(max-width:640px){.hub-card-thumb{aspect-ratio:16/4}}
 .hub-card-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),opacity .3s;opacity:.85}
 .hub-card:hover .hub-card-thumb img{transform:scale(1.06);opacity:1}
 .hub-card-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,22,40,.5) 100%);pointer-events:none}
@@ -142,5 +142,6 @@ footer.hub-foot a:hover{color:var(--signal);border-bottom:none}
 <script>
 (function(){if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:0.05});document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}})();
 </script>
+<script src="/js/evtol-motion.js" defer data-flight data-layer="behind" data-route="gutter" data-content="1300" data-minwidth="1100" data-body="#0a1628" data-accent="#c2410c" data-rotor="rgba(10,22,40,.22)"></script>
 </body>
 </html>
