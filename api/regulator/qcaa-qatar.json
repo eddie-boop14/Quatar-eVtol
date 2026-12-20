@@ -12,6 +12,7 @@
   "city": "Doha",
   "status": "operational",
   "last_verified": "2026-12-02",
+  "published": "2026-05-20",
   "name": "Qatar Civil Aviation Authority (QCAA)",
   "meta_description": "The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.",
   "latitude": 25.2854,
@@ -70,23 +71,23 @@
   "i18n": {
    "en": {
     "name": "Qatar Civil Aviation Authority (QCAA)",
-    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 17 November 2025. Distinct from MoT."
+    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 15 November 2025. Distinct from MoT."
    },
    "ar": {
     "name": "Qatar Civil Aviation Authority (QCAA)",
-    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 17 November 2025. Distinct from MoT."
+    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 15 November 2025. Distinct from MoT."
    },
    "fr": {
     "name": "Qatar Civil Aviation Authority (QCAA)",
-    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 17 November 2025. Distinct from MoT."
+    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 15 November 2025. Distinct from MoT."
    },
    "de": {
     "name": "Qatar Civil Aviation Authority (QCAA)",
-    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 17 November 2025. Distinct from MoT."
+    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 15 November 2025. Distinct from MoT."
    },
    "zh": {
     "name": "Qatar Civil Aviation Authority (QCAA)",
-    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 17 November 2025. Distinct from MoT."
+    "meta_description": "The Qatar Civil Aviation Authority (QCAA) issued operational authorization for EHang EH216-S first urban pilotless eVTOL flights in the Middle East on 15 November 2025. Distinct from MoT."
    }
   },
   "facts": [
