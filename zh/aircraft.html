@@ -59,7 +59,7 @@ html.js .reveal.in{opacity:1;transform:translateY(0)}
 .hub-grid{max-width:1280px;margin:0 auto;padding:clamp(2rem,4vw,3.5rem) var(--space) clamp(3rem,6vw,5rem);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:.9rem}
 .hub-card{display:flex;flex-direction:column;background:var(--bone);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s var(--ease);min-width:0;color:var(--ink);position:relative;will-change:transform;border-bottom:1px solid var(--rule)}
 .hub-card:hover{transform:translateY(-4px);border-color:var(--signal);box-shadow:0 12px 28px rgba(10,22,40,.12);border-bottom:1px solid var(--signal)}
-.hub-card-thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg, #1e3a5f 0%, #475569 50%, #fde9d3 100%);overflow:hidden}
+.hub-card-thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg, #1e3a5f 0%, #475569 50%, #fde9d3 100%);overflow:hidden}@media(max-width:640px){.hub-card-thumb{aspect-ratio:16/4}}
 .hub-card-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),opacity .3s;opacity:.85}
 .hub-card:hover .hub-card-thumb img{transform:scale(1.06);opacity:1}
 .hub-card-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,22,40,.5) 100%);pointer-events:none}
@@ -116,8 +116,8 @@ footer.hub-foot a:hover{color:var(--signal);border-bottom:none}
 <div class="hub-stats"><div class="hub-stat-chip"><span class="hub-stat-num">1</span><span class="hub-stat-lbl">仅试运行</span></div><div class="hub-stat-chip"><span class="hub-stat-num">1</span><span class="hub-stat-lbl">已宣布</span></div></div></div>
 </section>
 <section class="hub-grid">
-<a class="hub-card reveal" href="/zh/aircraft/ehang-eh216-s-qatar.html"><div class="hub-card-thumb"><img alt="" loading="lazy" onerror="var p=this.parentNode;p.classList.add('thumb-failed');this.style.display='none'" src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=640&amp;q=50&amp;auto=format,compress"/></div><div class="hub-card-body"><div class="hub-card-eyebrow">Doha · Qatar</div><h3 class="hub-card-title">EHang EH216-S (Qatar trials)</h3><p class="hub-card-lead">亿航 EH216-S自主eVTOL于2025年11月15日在多哈完成中东首次城市无人驾驶载客飞行。规格参数…</p><div class="hub-card-status">仅试运行</div></div></a>
-<a class="hub-card reveal" href="/zh/aircraft/qatar-future-certified-aircraft.html"><div class="hub-card-thumb"><img alt="" loading="lazy" onerror="var p=this.parentNode;p.classList.add('thumb-failed');this.style.display='none'" src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=640&amp;q=50&amp;auto=format,compress"/></div><div class="hub-card-body"><div class="hub-card-eyebrow">Doha · Qatar</div><h3 class="hub-card-title">卡塔尔——未来认证机型（占位符）</h3><p class="hub-card-lead">除EH216-S试飞外，卡塔尔商业运营未指定其他经认证的eVTOL机型。状态、交通部框架…</p><div class="hub-card-status">已宣布</div></div></a>
+<a class="hub-card reveal" href="/zh/aircraft/ehang-eh216-s-qatar.html"><div class="hub-card-thumb"></div><div class="hub-card-body"><div class="hub-card-eyebrow">Doha · Qatar</div><h3 class="hub-card-title">EHang EH216-S (Qatar trials)</h3><p class="hub-card-lead">亿航 EH216-S自主eVTOL于2025年11月15日在多哈完成中东首次城市无人驾驶载客飞行。规格参数…</p><div class="hub-card-status">仅试运行</div></div></a>
+<a class="hub-card reveal" href="/zh/aircraft/qatar-future-certified-aircraft.html"><div class="hub-card-thumb"></div><div class="hub-card-body"><div class="hub-card-eyebrow">Doha · Qatar</div><h3 class="hub-card-title">卡塔尔——未来认证机型（占位符）</h3><p class="hub-card-lead">除EH216-S试飞外，卡塔尔商业运营未指定其他经认证的eVTOL机型。状态、交通部框架…</p><div class="hub-card-status">已宣布</div></div></a>
 </section>
 <!-- sister-site -->
 <aside class="sister-site" style="background:var(--bone);border-top:1px solid var(--rule)">
@@ -144,5 +144,6 @@ footer.hub-foot a:hover{color:var(--signal);border-bottom:none}
 <script>
 (function(){if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:0.05});document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)})}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in")})}})();
 </script>
+<script src="/js/evtol-motion.js" defer data-flight data-layer="behind" data-route="gutter" data-content="1300" data-minwidth="1100" data-body="#0a1628" data-accent="#c2410c" data-rotor="rgba(10,22,40,.22)"></script>
 </body>
 </html>

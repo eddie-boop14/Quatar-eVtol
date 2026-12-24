@@ -66,7 +66,14 @@ keeps the two from drifting:
   `build_sister.py`, `build_stamps.py` (page footer dates = dataset dates), `freshness.py`, `build_meta.py` (search-snippet
   hygiene), `indexnow.py` (pings IndexNow after each production deploy, via
   `.github/workflows/indexnow.yml`), `build_legal.py` (publisher imprint in
-  every footer + `legal.html`).
+  every footer + `legal.html`), `build_jsonld.py` (Article node per entity
+  page: dates, author, publisher, citations, all from the dataset; `check`
+  mode is guard invariant 35), `build_motion.py` (scroll-flight motion layer,
+  `js/evtol-motion.js`, one deferred tag per page; run last).
+- **No stock imagery.** Hero photographs and card thumbnails from Unsplash
+  were removed in Dec 2026 (guard invariant 36 keeps them out). Cards carry a
+  category gradient; a real photograph needs a credit and a source like any
+  other fact — see `HUMANISE.md`.
 
 ## Citing
 

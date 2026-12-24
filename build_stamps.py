@@ -105,9 +105,24 @@ def human_date(lang, iso):
     return f'{d} {month} {y}'
 
 
+PROVENANCE = {  # who made the page and how; {n} = number of cited sources
+    'en': 'Researched and written by Edmaster &amp; Claudius, AI-assisted, human-verified · {n} cited sources',
+    'fr': 'Recherché et rédigé par Edmaster &amp; Claudius, assisté par IA, vérifié par un humain · {n} sources citées',
+    'de': 'Recherchiert und geschrieben von Edmaster &amp; Claudius, KI-gestützt, von Menschen geprüft · {n} zitierte Quellen',
+    'ar': 'بحث وكتابة Edmaster &amp; Claudius، بمساعدة الذكاء الاصطناعي وبمراجعة بشرية · {n} مصادر مستشهد بها',
+    'zh': '由 Edmaster &amp; Claudius 研究撰写，AI 辅助，人工核验 · 引用来源 {n} 个',
+}
+
+
 def render(lang, e):
+    """Both dates in the locale's own words, then the provenance line. One
+    footer, three facts, all from the dataset: when it was first published,
+    when a human last re-read the sources, who made it and how."""
     pub, ver = LABELS[lang]
-    return f'{pub} {human_date(lang, e["published"])}<span class="sep">·</span>\n  {ver} {e["last_verified"]}'
+    n = len(e.get('sources') or [])
+    return (f'{pub} {human_date(lang, e["published"])}<span class="sep">·</span>\n  '
+            f'{ver} {human_date(lang, e["last_verified"])}<br>\n  '
+            f'<span class="prov">{PROVENANCE[lang].format(n=n)}</span>')
 
 
 def dates_ok(e):
