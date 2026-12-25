@@ -49,6 +49,11 @@ def node(e, lang, url, title, sitename, origin):
         'isAccessibleForFree': True,
         'citation': [{'@type': 'CreativeWork', 'name': s['name'], 'url': s['url']} for s in e.get('sources', []) if s.get('url')],
     }
+    im = e.get('image')
+    if im:  # the credited photograph on the page, with its author and licence
+        n['image'] = {'@type': 'ImageObject', 'url': origin + '/' + im['file'], 'width': im.get('w'), 'height': im.get('h'),
+                      'creditText': im.get('author'), 'license': im.get('licence_url') or im.get('licence'),
+                      'acquireLicensePage': im.get('source'), 'creator': {'@type': 'Person', 'name': im.get('author')}}
     return n
 
 

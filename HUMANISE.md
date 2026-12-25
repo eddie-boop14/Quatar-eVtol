@@ -29,12 +29,22 @@ editing, and to show the editing that actually happens.
 
 ## Next, in order of value per hour
 
-1. **Real photographs with credits.** One photograph per entity where a
-   primary source publishes one under a reusable licence (press kits, WAM,
-   Dubai Media Office, manufacturer media pages). Store `image: {url, credit,
-   licence, source_id}` in `entities.json`; render only when present. A page
-   without a photo stays typographic. Credit line under the picture, source
-   in the source list. This is the single biggest humanising change left.
+1. **Real photographs with credits.** *Pipeline built, Dec 2026; picks pending.*
+   Candidates with a verifiable licence (Wikimedia Commons CC0 / CC BY /
+   CC BY-SA, and press kits whose terms allow editorial use with credit)
+   are listed per page on the publisher's desk. A tap there is the only way
+   a photograph reaches a page: `photos_apply.py` fetches the original,
+   strips it, stores author, licence and source under `image` in
+   `entities.json`; `build_photos.py` renders the figure with its credit in
+   five locales; guard 37 fails the build if a page and the dataset
+   disagree. What the research found (25 Dec 2026): no Gulf authority
+   publishes reusable photo terms; of the manufacturers only BETA,
+   Volocopter and REGENT do, and Joby's kit allows "digital publications and
+   non-commercial educational use" with a prescribed credit. Archer, EHang,
+   LODD, Skyports, Dubai Media Office and Qatar's MoT need a permission
+   email before their pictures can be used. Commons has no eVTOL-in-the-Gulf
+   photograph at all, only places. A page without a picked photo stays
+   typographic, by design.
 2. **Let the content shape the page.** Hide the spec table when fewer than
    four rows, the timeline when fewer than three items, the FAQ when fewer
    than three questions. Twelve pages that look different because the
