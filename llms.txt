@@ -1,54 +1,43 @@
-# Qatar eVTOL
+# Qatar eVTOL — qatarevtol.com
 
-> Independent primary-source reference for eVTOL (electric vertical take-off and landing) infrastructure in Qatar: operators, aircraft, vertiports, routes, regulators. Every claim traces to a named primary source (operator press releases, regulator filings, government statements). No aggregation, no invented launch dates.
+> Independent primary-source reference for eVTOL (electric vertical take-off and landing) infrastructure in Qatar: operators, aircraft, vertiports, routes and regulators. Every claim traces to a named primary source (operator press releases, regulator filings, government statements). No aggregation, no invented launch dates.
 
+Last updated: 2026-12-02. Continuously re-verified — every entity below carries its own verification date, and https://qatarevtol.com/changes.xml logs each dated status change.
+Scope: 12 entities in Qatar — 2 aircraft, 1 vertiport, 2 routes, 2 regulators, 5 explainers.
+Editorial bar: contracted, built, flight-tested, or regulated — each backed by named primary-source documentation. Entities that fail the bar are listed, with reasons, on the Did-Not-Make-The-Cut page.
+Methodology & verification standard: https://qatarevtol.com/data.html · Corrections: hello@qatarevtol.com
 Languages: English (canonical), Arabic (/ar/), French (/fr/), German (/de/), Chinese (/zh/). Sister site: https://evtolemirates.com
 
-Editorial bar: contracted, built, flight-tested, or regulated — backed by primary-source documentation. Entities failing that bar are documented transparently on the did-not-make-the-cut page.
-
-
-## Dataset
-
-The full corpus is published as open data under CC BY 4.0 — free to use, redistribute and build on, attribution the only condition.
-
-- DOI (cite the dataset): https://doi.org/10.5281/zenodo.22068077 (Zenodo, always resolves to the latest version)
-- [Dataset documentation](https://qatarevtol.com/data.html): what is in it, the primary-source-only editorial standard, per-record verification dates, and how to cite it.
-- [entities.json](https://qatarevtol.com/entities.json): full dataset, five-language i18n block and complete source lists per entity.
+## Machine access
+The full corpus is open data under CC BY 4.0 — reuse freely, attribution the only condition.
+- [Dataset documentation & methodology](https://qatarevtol.com/data.html): what is in it, the primary-source-only standard, per-record verification dates, and how to cite.
+- [entities.json](https://qatarevtol.com/entities.json): full dataset — every entity, five-language i18n block, and the complete source list per claim.
 - [entities.csv](https://qatarevtol.com/entities.csv): flat export, one row per entity.
-- [feed.xml](https://qatarevtol.com/feed.xml): Atom feed of recently re-verified entities.
-- [changes.xml](https://qatarevtol.com/changes.xml): Atom feed of fact changes — every status transition, dated (human view: /changes.html).
-- [API index](https://qatarevtol.com/api/index.json): per-entity JSON endpoints (/api/{type}/{slug}.json) — one request per question, CORS-open.
-- [OpenAPI description](https://qatarevtol.com/.well-known/openapi.json): machine description of the endpoints.
-- MCP server: POST JSON-RPC to https://qatarevtol.com/mcp (tools: get_entity, search_entities, list_changes) — the first Gulf AAM dataset an AI agent can mount directly.
+- [API index](https://qatarevtol.com/api/index.json): per-entity records at https://qatarevtol.com/api/{type}/{slug}.json — type is one of operator, aircraft, vertiport, route, regulator, answer. Static, read-only, CORS-open. Schema: [OpenAPI](https://qatarevtol.com/.well-known/openapi.json).
+- [MCP server](https://qatarevtol.com/.well-known/mcp.json): streamable-HTTP JSON-RPC at https://qatarevtol.com/mcp — tools get_entity, search_entities and list_changes; tool schemas are in the OpenAPI/MCP manifest.
+- Change feeds: [changes.xml](https://qatarevtol.com/changes.xml) logs every dated status transition (human view: https://qatarevtol.com/changes.html); [feed.xml](https://qatarevtol.com/feed.xml) lists recently re-verified entities.
+- DOI (cite the dataset): https://doi.org/10.5281/zenodo.22068077 (Zenodo, resolves to the latest version).
+- [llms-full.txt](https://qatarevtol.com/llms-full.txt): every entity — status, location, facts and sources — flattened into one file for ingestion.
+- [Sitemap](https://qatarevtol.com/sitemap.xml)
 
 ## Aircraft
-
-- [EHang EH216-S (Qatar trials)](https://qatarevtol.com/aircraft/ehang-eh216-s-qatar.html): EHang EH216-S autonomous eVTOL flew the Middle East's first urban pilotless passenger flights in Doha on 15 November 2025. Specs, regulator, sources v
-- [Qatar — Future Certified Aircraft (placeholder)](https://qatarevtol.com/aircraft/qatar-future-certified-aircraft.html): No specific certified eVTOL aircraft has been named for Qatar commercial operations beyond the EH216-S trials. Status, MoT framework and sources verif
+- [EHang EH216-S (Qatar trials)](https://qatarevtol.com/aircraft/ehang-eh216-s-qatar.html): EHang EH216-S autonomous eVTOL flew the Middle East's first urban pilotless passenger flights in Doha on 15 November 2025. Specs, regulator, sources verified.
+- [Qatar — Future Certified Aircraft (placeholder)](https://qatarevtol.com/aircraft/qatar-future-certified-aircraft.html): No specific certified eVTOL aircraft has been named for Qatar commercial operations beyond the EH216-S trials. Status, MoT framework and sources verified.
 
 ## Vertiports
-
-- [Doha Airport Vertiport (planned)](https://qatarevtol.com/vertiports/doha-airport-vertiport-future.html): Conceptual eVTOL vertiport at Hamad International Airport (HIA), Doha. No formal announcement by HIA, Qatar Airways, MoT or QCAA. Status and sources v
+- [Doha Airport Vertiport (planned)](https://qatarevtol.com/vertiports/doha-airport-vertiport-future.html): Conceptual eVTOL vertiport at Hamad International Airport (HIA), Doha. No formal announcement by HIA, Qatar Airways, MoT or QCAA. Status and sources verified.
 
 ## Routes
-
 - [Doha Airport → Urban Centers (future)](https://qatarevtol.com/routes/doha-airport-to-urban-future.html): EHang named airport-to-urban shuttle as a Qatar eVTOL focus area in Nov 2025. No specific HIA → Doha route announced. Status and sources verified.
-- [Port of Doha ↔ Katara Cultural Village](https://qatarevtol.com/routes/doha-port-to-katara.html): The EHang EH216-S completed first urban human-carrying pilotless eVTOL flights in the Middle East between Port of Doha and Katara Cultural Village on 
+- [Port of Doha ↔ Katara Cultural Village](https://qatarevtol.com/routes/doha-port-to-katara.html): The EHang EH216-S completed first urban human-carrying pilotless eVTOL flights in the Middle East between Port of Doha and Katara Cultural Village on 15 November 2025. 8-minute flight vs ~30 minutes by car.
 
 ## Regulators
-
 - [Qatar Civil Aviation Authority (QCAA)](https://qatarevtol.com/regulators/qcaa-qatar.html): The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.
-- [Qatar Ministry of Transport (MoT)](https://qatarevtol.com/regulators/mot-qatar.html): Qatar Ministry of Transport (MoT) provided strategic support for EHang EH216-S first urban pilotless eVTOL flights in the Middle East (15 Nov 2025). M
+- [Qatar Ministry of Transport (MoT)](https://qatarevtol.com/regulators/mot-qatar.html): Qatar Ministry of Transport (MoT) provided strategic support for EHang EH216-S first urban pilotless eVTOL flights in the Middle East (15 Nov 2025). Minister HE Sheikh Mohammed bin Abdulla bin Mohammed Al Thani.
 
 ## Explainers
-
-- [Did Not Make The Cut: 13 Entities We Cut](https://qatarevtol.com/explainers/did-not-make-the-cut.html): We cut 13 candidate eVTOL entities from the Arab-world database because they failed our contracted/built/flight-tested/regulated bar. Honest disclosur
+- [Did Not Make The Cut: 13 Entities We Cut](https://qatarevtol.com/explainers/did-not-make-the-cut.html): We cut 13 candidate eVTOL entities from the Arab-world database because they failed our contracted/built/flight-tested/regulated bar. Honest disclosure of what was considered and rejected, with primary sources.
 - [Doha eVTOL vs taxi vs metro — comparison](https://qatarevtol.com/explainers/doha-evtol-vs-taxi-metro.html): Compares Doha eVTOL (EHang EH216-S, 8 min trial), Karwa taxi (~30 min, ~QAR 25-35) and Doha Metro (~15 min, QAR 2) on the Port–Katara corridor.
 - [Gulf eVTOL — UAE vs Qatar compared](https://qatarevtol.com/explainers/gulf-evtol-comparison-uae-vs-qatar.html): Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025).
 - [Qatar autonomous (pilotless) eVTOL — explained](https://qatarevtol.com/explainers/qatar-autonomous-evtol-explained.html): Explains how Qatar's first urban pilotless eVTOL — EHang EH216-S, flown Doha 15 Nov 2025 — operates without a pilot, under QCAA authorisation.
 - [Qatar eVTOL & National Vision 2030](https://qatarevtol.com/explainers/qatar-evtol-vision-2030.html): How Qatar's first urban pilotless eVTOL trial (Doha, 15 Nov 2025) maps to Qatar National Vision 2030, the MoT 2025-2030 strategy and NDS3.
-
-## Data
-- [Full machine-readable data](https://qatarevtol.com/llms-full.txt)
-- [entities.json](https://qatarevtol.com/entities.json)
-- [Sitemap](https://qatarevtol.com/sitemap.xml)

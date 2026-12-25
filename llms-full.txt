@@ -1,15 +1,10 @@
 # Qatar eVTOL — full data
 
-> Independent primary-source reference for eVTOL (electric vertical take-off and landing) infrastructure in Qatar: operators, aircraft, vertiports, routes, regulators. Every claim traces to a named primary source (operator press releases, regulator filings, government statements). No aggregation, no invented launch dates.
+> Independent primary-source reference for eVTOL (electric vertical take-off and landing) infrastructure in Qatar: operators, aircraft, vertiports, routes and regulators. Every claim traces to a named primary source (operator press releases, regulator filings, government statements). No aggregation, no invented launch dates.
 
-Generated: 2026-12-02T00:00:00.000Z. Each entity lists status, location, last-verified date and primary sources.
-
-
-
-
-
-
-
+Generated: 2026-12-02T00:00:00.000Z from entities.json. Scope: 12 entities in Qatar — 2 aircraft, 1 vertiport, 2 routes, 2 regulators, 5 explainers.
+Each entity below lists type, status, location, last-verified date, fact atoms and every primary source. Index and machine-access surface: https://qatarevtol.com/llms.txt
+Methodology & verification standard: https://qatarevtol.com/data.html · Corrections: hello@qatarevtol.com
 
 ## EHang EH216-S (Qatar trials)
 Type: aircraft | Status: trial_only | City: Doha | Country: Qatar | Last verified: 2026-10-01
