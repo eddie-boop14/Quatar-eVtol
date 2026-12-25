@@ -8,7 +8,9 @@ under `illustration.plate` in entities.json; the drawing is parametric
 (PLATES below), so every aircraft of one layout looks like one family and the
 site never shows an invented photograph. Rotors turn slowly when the reader
 allows motion. When `image` is present the plate is removed: the photograph
-wins. `check` mode is guard invariant 38.
+wins. `check` mode is guard invariant 38. The motion layer (js/evtol-motion.js)
+clones a craft plate (`data-craft`) out of the hero and flies it down the
+gutter, so the aircraft on the page is always the one the page describes.
 
     python3 build_illustrations.py          # write
     python3 build_illustrations.py check    # exit 1 if a page disagrees
@@ -78,8 +80,8 @@ def pad(cx, cy, r, letter='V'):
             f'<text x="{cx}" y="{cy+r*.26}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="{r*.75}" font-weight="700" fill="{INK}">{letter}</text>')
 
 def dim(x1, x2, y, label):
-    return (f'<g stroke="{ACC}" stroke-width="1.2" fill="none"><line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}"/><line x1="{x1}" y1="{y-6}" x2="{x1}" y2="{y+6}"/><line x1="{x2}" y1="{y-6}" x2="{x2}" y2="{y+6}"/></g>'
-            f'<text x="{(x1+x2)/2}" y="{y-8}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" letter-spacing=".08em" fill="{ACC}">{html.escape(label)}</text>')
+    return (f'<g class="dim"><g stroke="{ACC}" stroke-width="1.2" fill="none"><line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}"/><line x1="{x1}" y1="{y-6}" x2="{x1}" y2="{y+6}"/><line x1="{x2}" y1="{y-6}" x2="{x2}" y2="{y+6}"/></g>'
+            f'<text x="{(x1+x2)/2}" y="{y-8}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" letter-spacing=".08em" fill="{ACC}">{html.escape(label)}</text></g>')
 
 # ---------- plates ----------
 def plate_tiltprop6():  # 4 wing props + 2 tail props, V-tail (lift+cruise tilt-propeller, 6 props)
@@ -208,14 +210,15 @@ WHAT = {
     'airspace': {'en': 'an authorised corridor', 'fr': 'd’un corridor autorisé', 'de': 'eines genehmigten Korridors', 'ar': 'ممر مصرح به', 'zh': '获批空域走廊'},
 }
 KIND = {'vertiport': 'vertiport', 'route': 'route', 'airspace': 'airspace'}
+PLACES = set(KIND)  # plates that are places, not craft: the motion layer does not fly them
 
 
 def svg(plate, title, lang):
     body = PLATES[plate]()
     rtl = ' style="direction:ltr"'  # the drawing itself never mirrors
     return (f'<svg viewBox="0 0 600 300" role="img" aria-label="{html.escape(title)}" xmlns="http://www.w3.org/2000/svg"{rtl}>'
-            f'<rect width="600" height="300" fill="{PAPER}"/>'
-            f'<g stroke="{FAINT}" stroke-width="1">' + ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="300"/>' for x in range(60, 600, 60)) +
+            f'<rect class="paper" width="600" height="300" fill="{PAPER}"/>'
+            f'<g class="grid" stroke="{FAINT}" stroke-width="1">' + ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="300"/>' for x in range(60, 600, 60)) +
             ''.join(f'<line x1="0" y1="{y}" x2="600" y2="{y}"/>' for y in range(60, 300, 60)) + '</g>' + body + '</svg>')
 
 
@@ -223,7 +226,8 @@ def figure(e, lang):
     plate = e['illustration']['plate']
     what = WHAT[KIND.get(plate, 'aircraft')][lang]
     cap = CAP[lang].format(what=what)
-    return f'\n  <figure class="hero-illo" data-plate="{plate}">{svg(plate, cap, lang)}<figcaption>{cap}</figcaption></figure>'
+    craft = '' if plate in PLACES else ' data-craft="1"'
+    return f'\n  <figure class="hero-illo" data-plate="{plate}"{craft}>{svg(plate, cap, lang)}<figcaption>{cap}</figcaption></figure>'
 
 
 def pages_of(e):

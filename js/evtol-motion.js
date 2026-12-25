@@ -1,4 +1,4 @@
-/*! evtol-motion.js v1.0 — zero-dependency eVTOL animations for static sites
+/*! evtol-motion.js v1.1 — zero-dependency eVTOL animations for static sites
  *  bleu-canard éditions 2026 · Edmaster & Claudius
  *
  *  Put it in <head> (NOT defer/async, so the loader shows before the page paints):
@@ -16,6 +16,9 @@
  *                           the gutter is too narrow for the aircraft
  *  Per element:
  *    <h2 data-evtol-drop>Vertiports</h2>  → a delivery drone flies in and drops the heading
+ *    <figure class="hero-illo" data-craft><svg>…</svg></figure> → the scroll flight flies THIS drawing
+ *                           (top view, nose into the direction of travel, .rot parts turning) instead of
+ *                           the built-in side-view craft; .paper/.grid/.dim parts are stripped
  *
  *  Respects prefers-reduced-motion (everything off, content shown normally). No JS = content shown normally.
  */
@@ -103,6 +106,9 @@
     '.evm-sky svg.evm-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}' +
     '.evm-fc{position:absolute;left:0;top:0;width:clamp(46px,6.5vw,88px);will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}' +
     '.evm-flip{transition:transform .35s ease}' +
+    '.evm-fc.evm-top{width:clamp(56px,7vw,110px);filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}' +
+    '.evm-plate{overflow:visible}.evm-plate .rot{transform-box:fill-box;transform-origin:center;animation:evm-rot var(--evm-rot,.45s) linear infinite}' +
+    '.evm-plate .rot.ccw{animation-direction:reverse}@keyframes evm-rot{to{transform:rotate(360deg)}}' +
     '.evm-sky .evm-padmark{transition:opacity .4s}' +
     '.evm-hud{position:fixed;left:14px;bottom:14px;z-index:41;pointer-events:none;padding:6px 10px;border-radius:8px;' +
       'background:rgba(8,14,26,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);' +
@@ -182,6 +188,19 @@
     var fc = sky.querySelector('.evm-fc'), flip = sky.querySelector('.evm-flip');
     var tilt = fc.querySelector('.evm-tilt');
     var p0 = sky.querySelector('.evm-p0'), p1 = sky.querySelector('.evm-p1');
+    /* the page's own drawing flies, when it has one: no second drawing of the same aircraft anywhere */
+    var hero = document.querySelector('.hero-illo[data-craft] svg'), top = false;
+    if (hero) {
+      var k = hero.cloneNode(true);
+      k.removeAttribute('role'); k.removeAttribute('aria-label'); k.setAttribute('aria-hidden', 'true');
+      k.setAttribute('class', 'evm-craft evm-plate');
+      Array.prototype.forEach.call(k.querySelectorAll('.paper,.grid,.dim'), function (n) { n.parentNode.removeChild(n); });
+      flip.innerHTML = ''; flip.appendChild(k); fc.className += ' evm-top'; tilt = null; top = true;
+      try {                                              /* crop the canvas to the drawing, so the craft fills its box */
+        var bb = k.getBBox(), pad = 6;
+        if (bb.width > 0) k.setAttribute('viewBox', (bb.x - pad) + ' ' + (bb.y - pad) + ' ' + (bb.width + 2 * pad) + ' ' + (bb.height + 2 * pad));
+      } catch (e) {}
+    }
     var hud = null;
     if (has('hud')) { hud = document.createElement('div'); hud.className = 'evm-hud'; hud.setAttribute('aria-hidden', 'true'); document.body.appendChild(hud); }
 
@@ -207,9 +226,9 @@
         for (i = 0; i <= n; i++) pts.push([cx + (i === 0 || i === n ? 0 : amp * (i % 2 ? 1 : -1) * (rtl ? -1 : 1)), H * (.20 + .44 * i / n)]);
         d = 'M' + pts[0][0] + ' ' + pts[0][1];
         for (i = 0; i < n; i++) {           /* Catmull-Rom to cubic Bézier */
-          var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n, i + 2)];
-          d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
-               (p2[0] - (p3[0] - p1[0]) / 6) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6) + ' ' + p2[0] + ' ' + p2[1];
+          var q0 = pts[Math.max(0, i - 1)], q1 = pts[i], q2 = pts[i + 1], q3 = pts[Math.min(n, i + 2)];
+          d += ' C' + (q1[0] + (q2[0] - q0[0]) / 6) + ' ' + (q1[1] + (q2[1] - q0[1]) / 6) + ' ' +
+               (q2[0] - (q3[0] - q1[0]) / 6) + ' ' + (q2[1] - (q3[1] - q1[1]) / 6) + ' ' + q2[0] + ' ' + q2[1];
         }
         sxp = pts[0][0]; syp = pts[0][1]; exp = pts[n][0]; eyp = pts[n][1];
       } else
@@ -237,10 +256,16 @@
       var hor = Math.abs(dx) / m;                        /* 0 = vertical climb/descent, 1 = level cruise */
       var cruise = ss(.25, .75, hor);
       if (Math.abs(dx) > .4) facing = dx < 0 ? -1 : 1;   /* turn to face direction of travel */
-      var pitch = Math.max(-14, Math.min(14, Math.atan2(dy, Math.abs(dx)) * 57.3)) * cruise;
-      fc.style.transform = 'translate(' + (a.x - craftW / 2) + 'px,' + (a.y - craftW * .3) + 'px) rotate(' + (pitch * facing) + 'deg)';
-      flip.style.transform = 'scaleX(' + facing + ')';
-      tilt.style.setProperty('--evm-tilt', (90 * cruise).toFixed(1) + 'deg');
+      if (top) {                                         /* top view: nose into the direction of travel */
+        var hdg = Math.atan2(dy, dx) * 57.3, ch = fc.offsetHeight || craftW / 2;
+        fc.style.transform = 'translate(' + (a.x - craftW / 2) + 'px,' + (a.y - ch / 2) + 'px) rotate(' + hdg.toFixed(1) + 'deg)';
+        fc.style.setProperty('--evm-rot', (p < .005 || p > .995) ? '1.4s' : '.45s');
+      } else {
+        var pitch = Math.max(-14, Math.min(14, Math.atan2(dy, Math.abs(dx)) * 57.3)) * cruise;
+        fc.style.transform = 'translate(' + (a.x - craftW / 2) + 'px,' + (a.y - craftW * .3) + 'px) rotate(' + (pitch * facing) + 'deg)';
+        flip.style.transform = 'scaleX(' + facing + ')';
+        if (tilt) tilt.style.setProperty('--evm-tilt', (90 * cruise).toFixed(1) + 'deg');
+      }
       trail.style.strokeDashoffset = (len - L).toFixed(1);
       p0.style.opacity = 1 - ss(.02, .10, p);
       p1.style.opacity = ss(.85, .95, p);
