@@ -45,6 +45,14 @@ editing, and to show the editing that actually happens.
    email before their pictures can be used. Commons has no eVTOL-in-the-Gulf
    photograph at all, only places. A page without a picked photo stays
    typographic, by design.
+   **Until a photo is picked, the page shows a schematic plate** (Dec 2026):
+   `build_illustrations.py` draws a monoline top view of the configuration
+   the page itself states (16 coaxial propellers for the EH216-S, a FATO, a
+   corridor, authorised airspace), captioned "not to scale, not a
+   photograph" in five locales, rotors turning when motion is allowed. The
+   plate id lives under `illustration.plate` in `entities.json`; a picked
+   photograph replaces it. Guard 38. Why not an AI rendering: an invented
+   object on a site whose value is that nothing is invented.
 2. **Let the content shape the page.** Hide the spec table when fewer than
    four rows, the timeline when fewer than three items, the FAQ when fewer
    than three questions. Twelve pages that look different because the

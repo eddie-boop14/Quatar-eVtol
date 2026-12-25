@@ -306,7 +306,11 @@
       }
      }
     }
-   ]
+   ],
+   "illustration": {
+    "plate": "route",
+    "basis": "configuration stated in this entry’s facts"
+   }
   },
   {
    "slug": "doha-airport-vertiport-future",
@@ -490,7 +494,11 @@
       }
      }
     }
-   ]
+   ],
+   "illustration": {
+    "plate": "vertiport",
+    "basis": "configuration stated in this entry’s facts"
+   }
   },
   {
    "slug": "doha-evtol-vs-taxi-metro",
@@ -850,7 +858,11 @@
       }
      }
     }
-   ]
+   ],
+   "illustration": {
+    "plate": "route",
+    "basis": "configuration stated in this entry’s facts"
+   }
   },
   {
    "slug": "ehang-eh216-s-qatar",
@@ -1060,7 +1072,11 @@
       }
      }
     }
-   ]
+   ],
+   "illustration": {
+    "plate": "multirotor-16",
+    "basis": "configuration stated in this entry’s facts"
+   }
   },
   {
    "slug": "gulf-evtol-comparison-uae-vs-qatar",
@@ -1425,7 +1441,11 @@
       }
      }
     }
-   ]
+   ],
+   "illustration": {
+    "plate": "airspace",
+    "basis": "configuration stated in this entry’s facts"
+   }
   },
   {
    "slug": "qatar-autonomous-evtol-explained",
@@ -1961,7 +1981,11 @@
       }
      }
     }
-   ]
+   ],
+   "illustration": {
+    "plate": "generic",
+    "basis": "configuration stated in this entry’s facts"
+   }
   },
   {
    "slug": "qcaa-qatar",
@@ -2142,7 +2166,11 @@
       }
      }
     }
-   ]
+   ],
+   "illustration": {
+    "plate": "airspace",
+    "basis": "configuration stated in this entry’s facts"
+   }
   }
  ],
  "generated": "2026-12-19T20:36:38.000Z"

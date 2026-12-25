@@ -70,6 +70,8 @@ keeps the two from drifting:
   page: dates, author, publisher, citations, all from the dataset; `check`
   mode is guard invariant 35), `build_photos.py` + `photos_apply.py` (one credited photograph per entity
   page, picked on the desk, author/licence/source in the dataset; guard 37),
+  `build_illustrations.py` (stated schematic plate on every entity page without a photograph,
+  plate id in the dataset, captioned as an illustration; guard 38),
   `build_motion.py` (scroll-flight motion layer,
   `js/evtol-motion.js`, one deferred tag per page; run last).
 - **No stock imagery.** Hero photographs and card thumbnails from Unsplash

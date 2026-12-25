@@ -496,6 +496,13 @@ stock=$(grep -l 'images\.unsplash\.com' $(find . -name '*.html' -not -path './.g
 #       carry a photo the dataset does not name. build_photos.py check.
 command -v python3 >/dev/null 2>&1 && python3 build_photos.py check >/dev/null 2>&1 || say "a page's photograph or credit differs from entities.json (python3 build_photos.py check)"
 
+# 38 ── An illustration is a stated schematic, never a fake photograph.
+#       A page without a licensed photograph shows the plate its dataset
+#       entry names, drawn from the configuration the page itself states,
+#       captioned "not to scale, not a photograph" in its own language.
+#       A page with a photograph shows no plate. build_illustrations.py check.
+command -v python3 >/dev/null 2>&1 && python3 build_illustrations.py check >/dev/null 2>&1 || say "a page's illustration differs from entities.json (python3 build_illustrations.py check)"
+
 if [ "$fail" -ne 0 ]; then
   echo ""
   echo "Build blocked. Each check above names the regression it prevents."
