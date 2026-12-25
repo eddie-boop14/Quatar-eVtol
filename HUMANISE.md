@@ -51,7 +51,10 @@ editing, and to show the editing that actually happens.
    corridor, authorised airspace), captioned "not to scale, not a
    photograph" in five locales, rotors turning when motion is allowed. The
    plate id lives under `illustration.plate` in `entities.json`; a picked
-   photograph replaces it. Guard 38. Why not an AI rendering: an invented
+   photograph replaces it. Guard 38. The motion layer flies that same plate
+   down the gutter (top view, nose into the direction of travel, rotors
+   turning): the script clones the hero drawing, so the craft on a page is
+   always the one the page describes and nothing is drawn twice. Why not an AI rendering: an invented
    object on a site whose value is that nothing is invented.
 2. **Let the content shape the page.** Hide the spec table when fewer than
    four rows, the timeline when fewer than three items, the FAQ when fewer
