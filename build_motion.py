@@ -20,7 +20,7 @@ def tag(f):
     return ('<script src="/js/evtol-motion.js" defer data-flight '
             f'data-route="gutter" data-content="{content}" data-minwidth="1100" '
             'data-body="#0a1628" data-accent="#c2410c" '
-            'data-rotor="rgba(10,22,40,.22)"></script>')
+            'data-rotor="rgba(10,22,40,.22)" data-halo="#f4efe3"></script>')
 OLD = re.compile(r'<script src="/js/evtol-motion\.js"[^>]*></script>\n?')
 
 st = collections.Counter()

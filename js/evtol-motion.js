@@ -10,6 +10,8 @@
  *    data-hud      → small ALT / SPD readout tied to the scroll flight
  *    data-layer="behind" → fly behind your content instead of over it (shows only where there's no card background)
  *    data-accent="#d4a64a"  data-body="#e9eef5"  data-bg="#0b1220"  data-rotor="rgba(...)" → colours
+ *    data-halo="#f4efe3" → thin light outline around the flying craft, so a dark craft stays readable
+ *                           when it crosses a dark band or lands on the footer
  *    data-minwidth="900" → scroll flight only when the viewport is at least this wide (re-checked on resize)
  *    data-route="gutter" data-content="840" → fly in the page margin beside a centred content column of that
  *                           width (right gutter, left gutter on dir="rtl"), never across the text; hidden when
@@ -33,8 +35,10 @@
     body: ds.body || '#e9eef5',
     accent: ds.accent || '#d4a64a',
     bg: ds.bg || '#0b1220',
-    rotor: ds.rotor || 'rgba(170,215,255,.35)'
+    rotor: ds.rotor || 'rgba(170,215,255,.35)',
+    halo: ds.halo || ''
   };
+  var HALO = C.halo ? 'drop-shadow(0 0 1px ' + C.halo + ') drop-shadow(0 0 1px ' + C.halo + ') drop-shadow(0 0 1.5px ' + C.halo + ') ' : '';
 
   /* ---------- Aircraft art (original lift + cruise tilt-rotor, side view, faces right) ---------- */
   function evtol() {
@@ -104,9 +108,9 @@
     /* scroll flight */
     '.evm-sky{position:fixed;inset:0;z-index:' + (ds.layer === 'behind' ? '-1' : '40') + ';pointer-events:none}' +
     '.evm-sky svg.evm-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}' +
-    '.evm-fc{position:absolute;left:0;top:0;width:clamp(46px,6.5vw,88px);will-change:transform;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}' +
+    '.evm-fc{position:absolute;left:0;top:0;width:clamp(46px,6.5vw,88px);will-change:transform;filter:' + HALO + 'drop-shadow(0 6px 10px rgba(0,0,0,.35))}' +
     '.evm-flip{transition:transform .35s ease}' +
-    '.evm-fc.evm-top{width:clamp(56px,7vw,110px);filter:drop-shadow(0 10px 12px rgba(0,0,0,.28))}' +
+    '.evm-fc.evm-top{width:clamp(56px,7vw,110px);filter:' + HALO + 'drop-shadow(0 10px 12px rgba(0,0,0,.28))}' +
     '.evm-plate{overflow:visible}.evm-plate .rot{transform-box:fill-box;transform-origin:center;animation:evm-rot var(--evm-rot,.45s) linear infinite}' +
     '.evm-plate .rot.ccw{animation-direction:reverse}@keyframes evm-rot{to{transform:rotate(360deg)}}' +
     '.evm-sky .evm-padmark{transition:opacity .4s}' +
