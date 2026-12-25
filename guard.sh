@@ -488,6 +488,14 @@ fi
 stock=$(grep -l 'images\.unsplash\.com' $(find . -name '*.html' -not -path './.git/*') 2>/dev/null | wc -l)
 [ "$stock" -eq 0 ] || say "$stock page(s) still load stock imagery from Unsplash"
 
+# 37 ── A photograph is a fact: author, licence and source live in entities.json
+#       and the page shows exactly that one, with its credit, in every locale.
+#       The Unsplash era (invariant 36) put the same skyline on a drone maker
+#       and a regulator because nobody who chose the picture had read the page.
+#       Now nothing goes on a page without a pick on the desk, and no page can
+#       carry a photo the dataset does not name. build_photos.py check.
+command -v python3 >/dev/null 2>&1 && python3 build_photos.py check >/dev/null 2>&1 || say "a page's photograph or credit differs from entities.json (python3 build_photos.py check)"
+
 if [ "$fail" -ne 0 ]; then
   echo ""
   echo "Build blocked. Each check above names the regression it prevents."

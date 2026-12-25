@@ -68,7 +68,9 @@ keeps the two from drifting:
   `.github/workflows/indexnow.yml`), `build_legal.py` (publisher imprint in
   every footer + `legal.html`), `build_jsonld.py` (Article node per entity
   page: dates, author, publisher, citations, all from the dataset; `check`
-  mode is guard invariant 35), `build_motion.py` (scroll-flight motion layer,
+  mode is guard invariant 35), `build_photos.py` + `photos_apply.py` (one credited photograph per entity
+  page, picked on the desk, author/licence/source in the dataset; guard 37),
+  `build_motion.py` (scroll-flight motion layer,
   `js/evtol-motion.js`, one deferred tag per page; run last).
 - **No stock imagery.** Hero photographs and card thumbnails from Unsplash
   were removed in Dec 2026 (guard invariant 36 keeps them out). Cards carry a
