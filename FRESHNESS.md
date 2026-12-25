@@ -46,10 +46,10 @@ python3 freshness.py --json           # same, for an agent
    with the source list as `citation`. `./guard.sh` fails if they disagree.
 6. **Rebuild order matters.** `build_data.py` and `build_legal.py` rewrite
    whole pages, so anything that runs *after* them must run again:
-   `build_og.py`, `build_stamps.py`, `build_photos.py`, `build_jsonld.py`, then
+   `build_og.py`, `build_stamps.py`, `build_photos.py`, `build_illustrations.py`, `build_jsonld.py`, then
    `build_motion.py` last (it injects the one deferred script tag per page that invariant 34
    counts).
-7. **Run `./guard.sh`.** It blocks the deploy on 37 invariants. If it fails,
+7. **Run `./guard.sh`.** It blocks the deploy on 38 invariants. If it fails,
    read the message; each one names the regression it prevents.
 
 ## The edit protocol — the part that is actually hard
