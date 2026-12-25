@@ -2,6 +2,7 @@
 """Wire the scroll-flight motion layer (js/evtol-motion.js) into every page.
 
 One deferred script tag before </body>, data attributes carry the site palette.
+The craft flies over the content (gutter route, never across text, pointer-events none).
 The script does nothing under prefers-reduced-motion and without JS; content is
 never hidden by it (no loader, no heading drops). Idempotent: re-running
 replaces the tag so palette or option changes propagate to all pages.
@@ -16,7 +17,7 @@ def tag(f):
     # declare that width, so the aircraft only appears on screens wide enough
     # to leave a real margin and never crosses cards.
     content = 860 if (set(f.parts) & CATS and f.name != 'index.html') else 1300
-    return ('<script src="/js/evtol-motion.js" defer data-flight data-layer="behind" '
+    return ('<script src="/js/evtol-motion.js" defer data-flight '
             f'data-route="gutter" data-content="{content}" data-minwidth="1100" '
             'data-body="#0a1628" data-accent="#c2410c" '
             'data-rotor="rgba(10,22,40,.22)"></script>')
