@@ -2,7 +2,7 @@
 
 > Independent primary-source reference for eVTOL (electric vertical take-off and landing) infrastructure in Qatar: operators, aircraft, vertiports, routes and regulators. Every claim traces to a named primary source (operator press releases, regulator filings, government statements). No aggregation, no invented launch dates.
 
-Last updated: 2026-12-02. Continuously re-verified — every entity below carries its own verification date, and https://qatarevtol.com/changes.xml logs each dated status change.
+Last updated: 2026-12-28. Continuously re-verified — every entity below carries its own verification date, and https://qatarevtol.com/changes.xml logs each dated status change.
 Scope: 12 entities in Qatar — 2 aircraft, 1 vertiport, 2 routes, 2 regulators, 5 explainers.
 Editorial bar: contracted, built, flight-tested, or regulated — each backed by named primary-source documentation. Entities that fail the bar are listed, with reasons, on the Did-Not-Make-The-Cut page.
 Methodology & verification standard: https://qatarevtol.com/data.html · Corrections: hello@qatarevtol.com
