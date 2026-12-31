@@ -503,6 +503,47 @@ command -v python3 >/dev/null 2>&1 && python3 build_photos.py check >/dev/null 2
 #       A page with a photograph shows no plate. build_illustrations.py check.
 command -v python3 >/dev/null 2>&1 && python3 build_illustrations.py check >/dev/null 2>&1 || say "a page's illustration differs from entities.json (python3 build_illustrations.py check)"
 
+# 39 ── A card's status is the dataset's status, in every locale, with one label
+#       per token per page, and the hub card repeats that label. On 31 Dec 2026
+#       the Dubai Marina homepage card still carried data-status="under_construction"
+#       under a label that said Certified, in five languages, two sweeps after the
+#       vertiport was certified: the token drives the filter, the label drives the
+#       eye, and nothing had compared either with entities.json. Now the chain
+#       entities.json -> card token -> card label -> hub-card label is one check.
+command -v python3 >/dev/null 2>&1 && python3 - <<'PY' || say "card status drifted from entities.json (see CARD lines above)"
+import json, re, sys, pathlib
+ents = {e["slug"]: e["status"] for e in json.load(open("entities.json"))["entities"]}
+A = re.compile(r'<a class="(?:hub-)?card reveal"([^>]*)>(.*?)</a>', re.S)
+attr = lambda s, k: (re.search(k + r'="([^"]*)"', s) or [None, None])[1]
+bad = 0
+for loc in ["", "fr/", "de/", "ar/", "zh/"]:
+    home = pathlib.Path(loc + "index.html")
+    if not home.exists(): continue
+    labels = {}                      # slug -> homepage label
+    by_token = {}                    # token -> set(labels)
+    for a, body in A.findall(home.read_text(encoding="utf-8")):
+        href, tok = attr(a, "href"), attr(a, "data-status")
+        if not href or tok is None: continue
+        slug = href.rsplit("/", 1)[-1].removesuffix(".html")
+        m = re.search(r'class="card-status">([^<]*)<', body)
+        label = m.group(1).strip() if m else ""
+        if slug in ents and ents[slug] != tok:
+            print(f"  CARD {home}: {slug} card says {tok}, entities.json says {ents[slug]}"); bad += 1
+        labels[slug] = label; by_token.setdefault(tok, set()).add(label)
+    for tok, ls in by_token.items():
+        if len(ls) > 1:
+            print(f"  CARD {home}: token {tok} rendered with {len(ls)} different labels: {sorted(ls)}"); bad += 1
+    for hub in pathlib.Path(loc or ".").glob("*.html"):
+        for a, body in A.findall(hub.read_text(encoding="utf-8")):
+            href = attr(a, "href")
+            m = re.search(r'class="hub-card-status">([^<]*)<', body)
+            if not href or not m: continue
+            slug = href.rsplit("/", 1)[-1].removesuffix(".html")
+            if slug in labels and labels[slug] != m.group(1).strip():
+                print(f"  CARD {hub}: {slug} hub label '{m.group(1).strip()}' differs from homepage label '{labels[slug]}'"); bad += 1
+sys.exit(1 if bad else 0)
+PY
+
 if [ "$fail" -ne 0 ]; then
   echo ""
   echo "Build blocked. Each check above names the regression it prevents."
