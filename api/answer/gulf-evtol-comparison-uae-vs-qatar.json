@@ -11,10 +11,10 @@
   "country": null,
   "city": null,
   "status": "trial_only",
-  "last_verified": "2026-10-01",
+  "last_verified": "2026-12-31",
   "published": "2026-05-01",
   "name": "Gulf eVTOL — UAE vs Qatar compared",
-  "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025).",
+  "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted; Dubai test flights between two certified vertiports since Dec 2026, RTA launch target later in 2027) and Qatar’s (EHang EH216-S pilotless, Doha trial Nov 2025).",
   "latitude": 25.0746,
   "longitude": 53.4108,
   "sources": [
@@ -80,28 +80,49 @@
     "url": "https://www.thenationalnews.com/news/uae/2026/11/20/dubai-targets-first-half-of-2027-for-commercial-air-taxi-launch/",
     "type": "press",
     "accessed": "2026-12-02"
+   },
+   {
+    "id": "skyports-2026-07-07",
+    "name": "Skyports Infrastructure — UAE Makes Global Aviation History with GCAA's Certification of the World's First Purpose-Built Commercial Vertiport (7 Jul 2026)",
+    "url": "https://skyports.net/post/uae-makes-global-aviation-history-with-certification-worlds-first-purpose-built-commercial-vertiport-skyports-infrastructure",
+    "type": "primary",
+    "accessed": "2026-12-31"
+   },
+   {
+    "id": "rta-2026-11-18",
+    "name": "RTA Dubai — Completion of the Dubai Marina Vertiport with a GCAA Certification (18 Nov 2026)",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/completion-of-the-dubai-marina-vertiport-with-a-gcaa-certification",
+    "type": "government",
+    "accessed": "2026-12-31"
+   },
+   {
+    "id": "rta-2026-12-14",
+    "name": "RTA Dubai — Conducting the First Operational Test Flight between Airport and Dubai Marina Vertiports (14 Dec 2026)",
+    "url": "https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/conducting-the-first-operational-test-flight-between-airport-and-dubai-marina-vertiports",
+    "type": "government",
+    "accessed": "2026-12-31"
    }
   ],
   "i18n": {
    "en": {
     "name": "Gulf eVTOL — UAE vs Qatar compared",
-    "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025)."
+    "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted; Dubai test flights between two certified vertiports since Dec 2026, RTA launch target later in 2027) and Qatar’s (EHang EH216-S pilotless, Doha trial Nov 2025)."
    },
    "ar": {
     "name": "Gulf eVTOL — UAE vs Qatar compared",
-    "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025)."
+    "meta_description": "يقارن برنامج eVTOL الإماراتي (Joby S4 مأهولة؛ رحلات اختبار في دبي بين محطتين معتمدتين منذ ديسمبر 2026، وهدف RTA للإطلاق في وقت لاحق من 2027) ببرنامج قطر (EHang EH216-S بلا طيار، تجربة الدوحة نوفمبر 2025)."
    },
    "fr": {
     "name": "Gulf eVTOL — UAE vs Qatar compared",
-    "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025)."
+    "meta_description": "Compare le programme eVTOL des EAU (Joby S4 piloté ; vols d’essai à Dubaï entre deux vertiports certifiés depuis déc. 2026, objectif RTA de lancement plus tard en 2027) et celui du Qatar (EHang EH216-S sans pilote, essai à Doha en nov. 2025)."
    },
    "de": {
     "name": "Gulf eVTOL — UAE vs Qatar compared",
-    "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025)."
+    "meta_description": "Vergleicht das eVTOL-Programm der VAE (Joby S4 bemannt; Testflüge in Dubai zwischen zwei zertifizierten Vertiports seit Dez. 2026, RTA-Startziel später im Jahr 2027) mit dem Katars (EHang EH216-S pilotenlos, Doha-Erprobung Nov. 2025)."
    },
    "zh": {
     "name": "Gulf eVTOL — UAE vs Qatar compared",
-    "meta_description": "Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025)."
+    "meta_description": "比较阿联酋 eVTOL 项目（Joby S4 有人驾驶；自2026年12月起在迪拜两座已认证垂直起降港间试飞，RTA 启动目标为 2027 年晚些时候）与卡塔尔项目（EHang EH216-S 无人驾驶，2025年11月多哈试飞）。"
    }
   },
   "facts": [
@@ -186,7 +207,21 @@
    {
     "id": "uae_commercial_target",
     "k": "Uae Commercial Target",
-    "v": "2026 (Dubai)"
+    "v": "Later in 2027 (RTA, 14 Dec 2026); the 2026 target was not met",
+    "i18n": {
+     "ar": {
+      "v": "في وقت لاحق من 2027 (RTA، 14 ديسمبر 2026)؛ لم يتحقق هدف 2026"
+     },
+     "fr": {
+      "v": "Plus tard en 2027 (RTA, 14 déc. 2026) ; l’objectif 2026 n’a pas été tenu"
+     },
+     "de": {
+      "v": "Später im Jahr 2027 (RTA, 14. Dez. 2026); das Ziel 2026 wurde nicht erreicht"
+     },
+     "zh": {
+      "v": "2027 年晚些时候（RTA，2026年12月14日）；2026 年目标未实现"
+     }
+    }
    },
    {
     "id": "qatar_lead_operator",

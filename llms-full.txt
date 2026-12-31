@@ -2,7 +2,7 @@
 
 > Independent primary-source reference for eVTOL (electric vertical take-off and landing) infrastructure in Qatar: operators, aircraft, vertiports, routes and regulators. Every claim traces to a named primary source (operator press releases, regulator filings, government statements). No aggregation, no invented launch dates.
 
-Generated: 2026-12-28T00:00:00.000Z from entities.json. Scope: 12 entities in Qatar — 2 aircraft, 1 vertiport, 2 routes, 2 regulators, 5 explainers.
+Generated: 2026-12-31T00:00:00.000Z from entities.json. Scope: 12 entities in Qatar — 2 aircraft, 1 vertiport, 2 routes, 2 regulators, 5 explainers.
 Each entity below lists type, status, location, last-verified date, fact atoms and every primary source. Index and machine-access surface: https://qatarevtol.com/llms.txt
 Methodology & verification standard: https://qatarevtol.com/data.html · Corrections: hello@qatarevtol.com
 
@@ -64,7 +64,7 @@ Primary sources:
 Page: https://qatarevtol.com/routes/doha-port-to-katara.html
 
 ## Qatar Civil Aviation Authority (QCAA)
-Type: regulator | Status: operational | City: Doha | Country: Qatar | Last verified: 2026-12-02
+Type: regulator | Status: operational | City: Doha | Country: Qatar | Last verified: 2026-12-31
 Coordinates: 25.2854, 51.531
 Summary: The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.
 Facts: Type: Civil aviation authority · Role: Airworthiness + operational authorization (Qatar) · Jurisdiction: Qatar · Headquarters: Doha, Qatar · Status: Operational
@@ -76,6 +76,8 @@ Primary sources:
 - QCAA — Amendment 2 to QCAR 085/2021 (Rules of the Air): manned aircraft with vertical take-off and landing capability (government), accessed 2026-12-02: https://www.caa.gov.qa/sites/default/files/2025-10/Amendment%202%20to%20QCAR_085%20of%202021.pdf
 - QCAA — Amendment 9 to QCAR 001/2016 (government), accessed 2026-12-02: https://caa.gov.qa/sites/default/files/2025-10/Amendment%209%20to%20QCAR%20001%20of%202016_1.pdf
 - QCAA — Compliance and Verification Checklist on Part-IAM Subpart D, Manned VTOL-capable aircraft (MVCA), Iss 1 Rev 0 (9 Sep 2025) (government), accessed 2026-12-02: https://www.caa.gov.qa/en/node/12497
+- QCAA — Law No. (10) of 2026 on the Regulation of Unmanned Aircraft (20 Jul 2026) (regulatory), accessed 2026-12-31: https://caa.gov.qa/en/news/alqanwn-rqm-10-lsnt-2026-bshan-tnzym-altayrat-bdwn-tyar
+- Qatar News Agency — HH the Amir issues Amiri Decision No. 44 of 2026 appointing the QCAA President (29 Nov 2026) (official-news), accessed 2026-12-31: https://qna.org.qa/en/News-Area/News/2026-11/29/hh-the-amir-issues-amiri-decision-appointing-qcaa-president
 Page: https://qatarevtol.com/regulators/qcaa-qatar.html
 
 ## Qatar Ministry of Transport (MoT)
@@ -111,10 +113,10 @@ Primary sources:
 Page: https://qatarevtol.com/explainers/doha-evtol-vs-taxi-metro.html
 
 ## Gulf eVTOL — UAE vs Qatar compared
-Type: answer | Status: trial_only | City: — | Country: — | Last verified: 2026-10-01
+Type: answer | Status: trial_only | City: — | Country: — | Last verified: 2026-12-31
 Coordinates: 25.0746, 53.4108
-Summary: Compares the UAE eVTOL programme (Joby S4 piloted, Dubai 2026 launch) and the Qatar eVTOL programme (EHang EH216-S pilotless, Doha trial Nov 2025).
-Facts: Type: Answer page (cross-country comparison) · Uae Lead Operator: Joby Aviation (Dubai exclusive 6 yrs from launch) · Uae Secondary Operator: Archer Aviation (Abu Dhabi) · Uae Aircraft: Joby S4 (piloted, 1+4) · Archer Midnight (piloted, 1+4) · Uae First Pp Flight: Joby S4 — Margham → DWC, 9 Nov 2025, 17 minutes · Uae Commercial Target: 2026 (Dubai) · Qatar Lead Operator: EHang (with MoT and QCAA) · Qatar Aircraft: EHang EH216-S (pilotless, 2 seats) · Qatar First Pp Flight: EH216-S — Old Doha Port ↔ Katara, 15 Nov 2025, 8 minutes · Qatar Commercial Target: Not published
+Summary: Compares the UAE eVTOL programme (Joby S4 piloted; Dubai test flights between two certified vertiports since Dec 2026, RTA launch target later in 2027) and Qatar’s (EHang EH216-S pilotless, Doha trial Nov 2025).
+Facts: Type: Answer page (cross-country comparison) · Uae Lead Operator: Joby Aviation (Dubai exclusive 6 yrs from launch) · Uae Secondary Operator: Archer Aviation (Abu Dhabi) · Uae Aircraft: Joby S4 (piloted, 1+4) · Archer Midnight (piloted, 1+4) · Uae First Pp Flight: Joby S4 — Margham → DWC, 9 Nov 2025, 17 minutes · Uae Commercial Target: Later in 2027 (RTA, 14 Dec 2026); the 2026 target was not met · Qatar Lead Operator: EHang (with MoT and QCAA) · Qatar Aircraft: EHang EH216-S (pilotless, 2 seats) · Qatar First Pp Flight: EH216-S — Old Doha Port ↔ Katara, 15 Nov 2025, 8 minutes · Qatar Commercial Target: Not published
 Primary sources:
 - Flying Magazine — Joby Aviation Signs Exclusive 6-Year Deal for Electric Air Taxi Service in Dubai (official-news), accessed 2026-05-01: https://www.flyingmag.com/joby-aviation-signs-exclusive-6-year-deal-for-electric-air-taxi-service-in-dubai/
 - Archer Aviation IR — Archer and Falcon Aviation to Jointly Develop Vertiport Network in Dubai and Abu Dhabi (11 Mar 2024) (operator-ir), accessed 2026-05-01: https://investors.archer.com/news/news-details/2024/Archer-and-Falcon-Aviation-to-Jointly-Develop-Vertiport-Network-in-Dubai-and-Abu-Dhabi-for-the-Launch-of-Flying-Car-Operations-in-UAE-as-Soon-as-2025/
@@ -125,6 +127,9 @@ Primary sources:
 - Flying Magazine — Air Taxi Manufacturers Archer, Joby Set Sights on Abu Dhabi (DriftX, April 2024) (official-news), accessed 2026-05-01: https://www.flyingmag.com/air-taxi-manufacturers-archer-joby-set-sights-on-abu-dhabi/
 - Qatar Ministry of Transport — Minister Witnesses Trial of First eVTOL Flight in Qatar (government), accessed 2026-11-12: https://www.mot.gov.qa/en/news/minister-witnesses-trial-first-flight-unmanned-evtol-qatar
 - The National — Dubai targets first half of 2027 for commercial air taxi launch (RTA director Khaled Al Awadhi, 20 Nov 2026) (press), accessed 2026-12-02: https://www.thenationalnews.com/news/uae/2026/11/20/dubai-targets-first-half-of-2027-for-commercial-air-taxi-launch/
+- Skyports Infrastructure — UAE Makes Global Aviation History with GCAA's Certification of the World's First Purpose-Built Commercial Vertiport (7 Jul 2026) (primary), accessed 2026-12-31: https://skyports.net/post/uae-makes-global-aviation-history-with-certification-worlds-first-purpose-built-commercial-vertiport-skyports-infrastructure
+- RTA Dubai — Completion of the Dubai Marina Vertiport with a GCAA Certification (18 Nov 2026) (government), accessed 2026-12-31: https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/completion-of-the-dubai-marina-vertiport-with-a-gcaa-certification
+- RTA Dubai — Conducting the First Operational Test Flight between Airport and Dubai Marina Vertiports (14 Dec 2026) (government), accessed 2026-12-31: https://www.rta.ae/wps/portal/rta/ae/home/news-and-media/all-news/NewsDetails/conducting-the-first-operational-test-flight-between-airport-and-dubai-marina-vertiports
 Page: https://qatarevtol.com/explainers/gulf-evtol-comparison-uae-vs-qatar.html
 
 ## Qatar autonomous (pilotless) eVTOL — explained

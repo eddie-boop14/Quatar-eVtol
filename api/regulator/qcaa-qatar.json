@@ -11,7 +11,7 @@
   "country": "Qatar",
   "city": "Doha",
   "status": "operational",
-  "last_verified": "2026-12-02",
+  "last_verified": "2026-12-31",
   "published": "2026-05-20",
   "name": "Qatar Civil Aviation Authority (QCAA)",
   "meta_description": "The Qatar Civil Aviation Authority (QCAA) authorized the EHang EH216-S first urban pilotless eVTOL flights in the Middle East (Nov 2025). Law No. 10 of 2026 gives QCAA statutory licensing powers over unmanned aircraft. Distinct from MoT.",
@@ -66,6 +66,20 @@
     "url": "https://www.caa.gov.qa/en/node/12497",
     "type": "government",
     "accessed": "2026-12-02"
+   },
+   {
+    "id": "qcaa-2026-07-20",
+    "name": "QCAA — Law No. (10) of 2026 on the Regulation of Unmanned Aircraft (20 Jul 2026)",
+    "url": "https://caa.gov.qa/en/news/alqanwn-rqm-10-lsnt-2026-bshan-tnzym-altayrat-bdwn-tyar",
+    "type": "regulatory",
+    "accessed": "2026-12-31"
+   },
+   {
+    "id": "qna-2026-11-29",
+    "name": "Qatar News Agency — HH the Amir issues Amiri Decision No. 44 of 2026 appointing the QCAA President (29 Nov 2026)",
+    "url": "https://qna.org.qa/en/News-Area/News/2026-11/29/hh-the-amir-issues-amiri-decision-appointing-qcaa-president",
+    "type": "official-news",
+    "accessed": "2026-12-31"
    }
   ],
   "i18n": {
@@ -184,6 +198,10 @@
      }
     }
    }
-  ]
+  ],
+  "illustration": {
+   "plate": "airspace",
+   "basis": "configuration stated in this entry’s facts"
+  }
  }
 }
